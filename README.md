@@ -4,4 +4,4 @@
 epubify -h
 ```
 
-simple as
+simple as.
