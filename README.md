@@ -8,3 +8,5 @@ epubify -h
 ```
 
 simple as.
+
+NOOK_DIR is hardcoded to my own path btw.
