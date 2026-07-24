@@ -1,6 +1,7 @@
 # epubify
 
 ```
+make
 epubify -h
 ```
 
