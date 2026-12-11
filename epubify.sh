@@ -1,6 +1,6 @@
 #!/bin/bash
 
-NOOK_DIR="/run/user/1000/gvfs/mtp:host=BarnesAndNoble_BNRV1300_5043010041317009/Internal shared storage/NOOK"
+DEFAULT_NOOK_DIR="/run/user/1000/gvfs/mtp:host=BarnesAndNoble_BNRV1300_5043010041317009/Internal shared storage/NOOK"
 cd "$HOME/Downloads/"
 
 
@@ -22,7 +22,7 @@ convert_and_send_to_nook() {
 	acsmdownloader "$1" || die "Error: Can't convert $1."
 	epub_file="$(ls -t1 $HOME/Downloads/*.epub 2>/dev/null | head -n1)"
 	[ -f "$epub_file" ] || die "Error: File $epub_file not found. Can't send to Nook."
-	cp "$epub_file" "$NOOK_DIR"
+	cp "$epub_file" "$nook_dir"
 	if [ $? -eq 0 ]; then
 		finish "Sent $epub_file to Nook!"
 	else
@@ -40,7 +40,14 @@ EOF
         ;;
 esac
 
-[ -d "$NOOK_DIR" ] || die "Error: Can't find Nook. Is it plugged in?"
+while getopts "d:" opt; do
+	case "$opt" in
+		d) nook_dir="$OPTARG" ;;
+	esac
+done
+
+
+[ -d "$nook_dir" ] || die "Error: Can't find Nook. Is it plugged in?"
 
 if [ $# -gt 0 ]; then
 	convert_and_send_to_nook "$1"
